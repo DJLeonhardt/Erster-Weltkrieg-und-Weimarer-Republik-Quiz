@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: Erster Weltkrieg</title>
+
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f1f8ff;
+    color: #222;
+    padding: 10px;
+    max-width: 900px;
+    margin: auto;
+  }
+
+  h1 {
+    text-align: center;
+    color: #0059b3;
+  }
+
+  .frage {
+    background: white;
+    border-radius: 10px;
+    margin: 15px 0;
+    padding: 15px;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+  }
+
+  .frage img {
+    display: block;
+    max-width: 100%;
+    margin: 10px 0;
+    border-radius: 8px;
+  }
+
+  label {
+    display: block;
+    margin: 8px 0;
+    padding: 8px;
+    background: #eef6ff;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #aaa;
+    font-size: 1rem;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.05rem;
+    background: #0080ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+  button:hover {
+    background: #006fcc;
+  }
+
+  .feedback {
+    font-weight: bold;
+    margin-top: 10px;
+  }
+  .richtig { color: green; }
+  .falsch { color: red; }
+
+  #ergebnis, #note {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-top: 12px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Quiz: Der Erste Weltkrieg</h1>
+
+<div id="quiz"></div>
+
+<h2 id="ergebnis"></h2>
+<h2 id="note"></h2>
+
+<script>
+const fragen = [
+
+  /* BISHERIGE & NEUE FRAGEN */
+
+  {
+    typ:"mc",
+    frage:"Welches Ereignis gilt als Auslöser des Ersten Weltkriegs?",
+    antworten:["Versailler Vertrag","Attentat von Sarajevo","Eintritt der USA"],
+    richtig:1,
+    erklaerung:"Das Attentat von Sarajevo löste die Julikrise und den Krieg aus."
+  },
+  {
+    typ:"mc",
+    frage:"Wie war die Stimmung der Deutschen zu Kriegsbeginn 1914 meistens?",
+    antworten:["Pessimistisch und kriegsmüde","Zuversichtlich und patriotisch","Gleichgültig"],
+    richtig:1,
+    erklaerung:"Viele Deutsche waren zu Kriegsbeginn begeistert und patriotisch."
+  },
+  {
+    typ:"mc",
+    frage:"Wer war Gavrilo Princip?",
+    antworten:["Ein deutscher General","Ein serbischer Nationalist","Ein französischer Politiker"],
+    richtig:1,
+    erklaerung:"Princip war der Attentäter von Sarajevo."
+  },
+  {
+    typ:"text",
+    frage:"Wie heißt die österreichisch-ungarische Stadt, in der das Attentat stattfand?",
+    richtig:["sarajevo"],
+    erklaerung:"Das Attentat auf Franz Ferdinand geschah in Sarajevo."
+  },
+  {
+    typ:"mc",
+    frage:"Warum war die Feldpost im Krieg wichtig?",
+    antworten:["Nur für militärische Befehle","Zum Kontakt zwischen Front und Heimat","Sie war verboten"],
+    richtig:1,
+    erklaerung:"Soldaten und Familien blieben so im Austausch."
+  },
+  {
+    typ:"mc",
+    frage:"Was machte die Zensur für Briefe im Krieg?",
+    antworten:["Verbesserte die Stimmung","Überprüfte und strich Inhalte","Erlaubte freie Kritik"],
+    richtig:1,
+    erklaerung:"Briefe wurden geprüft, um Militärgeheimnisse zu schützen."
+  },
+  {
+    typ:"mc",
+    frage:"Wie nannte man die niederländische Neutralität im Krieg?",
+    antworten:["Zensur","Neutralität","Blockade"],
+    richtig:1,
+    erklaerung:"Die Niederlande blieben neutral."
+  },
+  {
+    typ:"mc",
+    frage:"Welche Front war durch Frankreich und Belgien?",
+    antworten:["Ostfront","Westfront","Alpenfront"],
+    richtig:1,
+    erklaerung:"Die Westfront war der Hauptkriegsschauplatz im Westen."
+  },
+  {
+    typ:"mc",
+    frage:"Warum traten die USA 1917 in den Krieg ein?",
+    antworten:["Wegen deutscher U-Boote","Wegen eines Angriffs auf New York","Aus Friedensliebe"],
+    richtig:0,
+    erklaerung:"U-Boot-Angriffe auf Schiffe spielten eine große Rolle."
+  },
+  {
+    typ:"mc",
+    frage:"Wann endete der Erste Weltkrieg?",
+    antworten:["1916","1917","1918"],
+    richtig:2,
+    erklaerung:"Der Krieg endete offiziell 1918."
+  },
+  {
+    typ:"mc",
+    frage:"Was war die Novemberrevolution 1918 in Deutschland?",
+    antworten:["Ein Fest","Ein Aufstand zur Beendigung des Krieges","Ein Friedensvertrag"],
+    richtig:1,
+    erklaerung:"In Deutschland gab es 1918 große Unruhen und Proteste."
+  },
+
+  /* BILDFRAGEN Imperialismus */
+  {
+    typ:"mc",
+    frage:"Siehst du dieses Bild: Welche Idee des 19. Jhd. zeigt es?",
+    bild:"https://images.fineartamerica.com/images/artworkimages/mediumlarge/2/the-chinese-cake-1898-artist-henri-print-collector.jpg",
+    antworten:[
+      "Industrialisierung in Europa",
+      "Imperialismus als Machtkampf",
+      "Frieden zwischen Nationen"
+    ],
+    richtig:1,
+    erklaerung:"Das Bild zeigt Kaiser und Machtkampf zwischen Staaten – typisch für Imperialismus."
+  },
+
+  /* VERSAILLES BILDFRAGEN */
+  {
+    typ:"mc",
+    frage:"Siehst du dieses Foto vom Versailler Vertrag: Was war eine der Hauptforderungen?",
+    bild:"https://c1.staticflickr.com/4/3783/10817272745_8b2da29322_b.jpg",
+    antworten:[
+      "Deutschland blieb militärisch stark",
+      "Deutschland musste Kriegsschuld akzeptieren",
+      "Deutschland erhielt Kolonien"
+    ],
+    richtig:1,
+    erklaerung:"Im Versailler Vertrag nahm man Deutschland die Schuld am Krieg an."
+  },
+  {
+    typ:"mc",
+    frage:"Welche Folge des Versailler Vertrags gehörte zu den Bestimmungen?",
+    antworten:[
+      "Wiedergutmachungen zahlbar durch Deutschland",
+      "Deutschland bekam neue Kolonien",
+      "Deutsche Armee wurde vergrößert"
+    ],
+    richtig:0,
+    erklaerung:"Deutschland musste Reparationszahlungen leisten."
+  },
+  {
+    typ:"mc",
+    frage:"Was wurde Deutschland militärisch untersagt?",
+    antworten:[
+      "100.000 Mann Armee",
+      "Besitz einer Luftwaffe",
+      "Teilnahme an Friedensverhandlungen"
+    ],
+    richtig:1,
+    erklaerung:"Im Vertrag war der Besitz einer Luftwaffe verboten."
+  },
+  {
+    typ:"mc",
+    frage:"Welche Grenzänderung war eine Folge?",
+    antworten:[
+      "Elsass-Lothringen an Frankreich",
+      "Rheinland an Russland",
+      "Nordafrika an Deutschland"
+    ],
+    richtig:0,
+    erklaerung:"Elsass-Lothringen kam wieder zu Frankreich."
+  }
+
+];
+
+let punkte = 0;
+let beantwortet = Array(fragen.length).fill(false);
+const quizDiv = document.getElementById("quiz");
+
+fragen.forEach((f,index) => {
+  const div = document.createElement("div");
+  div.className = "frage";
+  div.innerHTML = `<p><b>${index+1}. ${f.frage}</b></p>`;
+
+  if(f.bild){
+    div.innerHTML += `<img src="${f.bild}" alt="Bildfrage">`;
+  }
+
+  if(f.typ==="mc"){
+    f.antworten.forEach((a,i) => {
+      div.innerHTML += `
+        <label>
+          <input type="radio" name="frage${index}" value="${i}">
+          ${a}
+        </label>
+      `;
+    });
+  } else {
+    div.innerHTML += `<input type="text" id="text${index}">`;
+  }
+
+  div.innerHTML += `
+    <button onclick="pruefen(${index})">Antwort prüfen</button>
+    <div class="feedback" id="feedback${index}"></div>
+  `;
+  quizDiv.appendChild(div);
+});
+
+function pruefen(index){
+  if(beantwortet[index]) return;
+  const f = fragen[index];
+  const feedback = document.getElementById("feedback"+index);
+  let korrekt=false;
+
+  if(f.typ==="mc"){
+    const a = document.querySelector(`input[name="frage${index}"]:checked`);
+    if(!a) return;
+    korrekt = parseInt(a.value)===f.richtig;
+  } else {
+    const e = document.getElementById("text"+index).value.toLowerCase().trim();
+    korrekt = f.richtig.includes(e);
+  }
+
+  if(korrekt){
+    feedback.innerHTML="✔ Richtig! "+f.erklaerung;
+    feedback.className="feedback richtig";
+    punkte++;
+  } else {
+    feedback.innerHTML="✘ Falsch. "+f.erklaerung;
+    feedback.className="feedback falsch";
+  }
+
+  beantwortet[index]=true;
+  const prozent=Math.round((punkte/fragen.length)*100);
+  document.getElementById("ergebnis").innerText=
+    `Punkte: ${punkte} von ${fragen.length} (${prozent}%)`;
+  document.getElementById("note").innerText=
+    `Note: ${berechneNote(prozent)}`;
+}
+
+function berechneNote(p){
+  if(p>=90) return "1 (sehr gut)";
+  if(p>=75) return "2 (gut)";
+  if(p>=60) return "3 (befriedigend)";
+  if(p>=45) return "4 (ausreichend)";
+  if(p>=30) return "5 (mangelhaft)";
+  return "6 (ungenügend)";
+}
+</script>
+
+</body>
+</html>
